@@ -37,11 +37,12 @@ jobs:
         run: npx playwright test --update-snapshots
 
       # Kontrola, jestli se v repo změnily nějaké soubory (indikace změny snapshotů)
-      # git diff --quiet vrací 0 když nejsou změny, 1 když jsou
-      # Nastavuje output proměnnou 'has_changes' pro další kroky
+      # Nejdřív přidáme všechny soubory do staging prostředí
+      # Pak zkontrolujeme, jestli jsou ve stagingu nové soubory nebo změny
       - name: Check for changes
         id: changes
         run: |
+          git add .
           if git diff --quiet && git diff --cached --quiet; then
             echo "has_changes=false" >> $GITHUB_OUTPUT
             echo "No snapshot changes detected"
