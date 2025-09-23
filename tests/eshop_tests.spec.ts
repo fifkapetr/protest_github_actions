@@ -15,7 +15,7 @@ test.describe("E-Shop Tests", () => {
     await expect(
       page.locator(".alert-success"),
       "Success Message Have Text"
-    ).toHaveText("Success: You have added iPhone to your shopping cart!");
+    ).toHaveText("Success: You have added iPhone to your shopping cart!×");
   });
 
   test("Assert Price and Quantity", async ({ page }) => {
