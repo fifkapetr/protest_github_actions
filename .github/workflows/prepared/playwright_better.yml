@@ -1,0 +1,37 @@
+# Toto workflow je vylepšená verze původního Playwright workflow
+# Přidává nahrávání souborů ze složky test-results pro lepší analýzu výsledků testů
+# Optimalizuje instalaci prohlížečů: stahuje jen chromium (rychlejší instalace)
+name: Playwright Upgraded Workflow
+on:
+  push:
+    branches: [main, master, demo]
+  pull_request:
+    branches: [main, master]
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium # Instalace pouze Chromium pro rychlejší instalaci
+      - name: Run Playwright tests
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+      # Nahrává výsledky testů (nemusíme vytahovat z reportu)
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 30

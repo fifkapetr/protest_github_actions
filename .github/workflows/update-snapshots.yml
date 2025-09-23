@@ -1,6 +1,9 @@
 # Automatizované aktualizace Playwright visual test snapshotů
 # Tato workflow se spouští manuálně, provede testy a aktualizuje snapshoty
 # Pokud dojde ke změnám, vytvoří PR s aktualizovanými snapshoty
+# V repository musí být povolené Workflow permissions (Repo Settings -> Actions -> General -> Workflow permissions): read/write
+# Musí být povoleno: Workflow permissions: Read and write permissions
+# + Allow GitHub Actions to create and approve pull requests
 name: Update Playwright Snapshots
 
 # Spouštění pouze manuálně přes GitHub UI (Actions tab -> Run workflow)

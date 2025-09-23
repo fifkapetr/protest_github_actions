@@ -1,7 +1,7 @@
-name: Simple Playwright Tests - Push and PR
+name: Playwright Default Workflow
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, demo]
   pull_request:
     branches: [main, master]
 jobs:
