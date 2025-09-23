@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 // Tento test je přeskočený do té doby, než budou v GitHub repozitáři nastavené secrets ESHOP_USERNAME a ESHOP_PASSWORD
 // Pro lokální spuštění je potřeba mít nainstalovanou knihovnu dotenv a vytvořený .env soubor s definicí proměnných ESHOP_USERNAME a ESHOP_PASSWORD
 // Více informací o použití secrets v Playwright testech: https://playwright.dev/docs/test-secrets
-test.skip("Using secrets in Playwright tests", async ({ page }) => {
+test("Using secrets in Playwright tests", async ({ page }) => {
   const username = process.env.ESHOP_USERNAME;
   const password = process.env.ESHOP_PASSWORD;
 
