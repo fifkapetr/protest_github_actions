@@ -10,7 +10,7 @@ Toto repo je připraveno jako DEMO spouštění automatických Playwright testů
   TBD: Další workflow později: standardní testy, linting, scheduled runs
 - **Best practices** - bezpečnostní nastavení a konfigurace
 
-## K čemu je tento projekt určený
+## K čemu je tento projekt určený :)
 
 Tento projekt slouží jako **výukový materiál** pro testery, kteří se chtějí naučit:
 
