@@ -8,6 +8,10 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      # Definice proměnných prostředí pomocí secrets - použijí se secrets definované v nastavení repozitáře a následně použijí v testech. Pokud chceme testy spouštět i lokálně, je potřeba mít nainstalovanou knihovnu dotenv a vytvořený .env soubor s definicí proměnných.
+      ESHOP_USERNAME: ${{ secrets.ESHOP_USERNAME }} # Ukazuje warning: Context access might be invalid: ESHOP_USERNAME, pokud není nadefinovaný v secrets repositáře nebo pokud je nepoužíváme v kódu
+      ESHOP_PASSWORD: ${{ secrets.ESHOP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
